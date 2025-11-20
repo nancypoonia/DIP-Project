@@ -91,7 +91,12 @@ def sample_point_cloud(
 	depth_scale: float = 1.5,
 	max_points: int = 20000,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-	"""Convert depth map to a subsampled point cloud with RGB colors."""
+	"""Convert depth map to a subsampled point cloud with RGB colors.
+
+	The function creates a regular grid in normalized image coordinates,
+	scales depth for visualization, and optionally subsamples points to
+	limit the total count for interactive rendering.
+	"""
 	h, w = depth.shape
 	xs = np.linspace(-1.0, 1.0, w)
 	ys = np.linspace(-1.0, 1.0, h)
@@ -233,7 +238,7 @@ def main() -> None:
 	image = Image.open(file).convert("RGB")
 	img_col, meta_col = st.columns([2, 1])
 	with img_col:
-		st.image(image, caption="Input image", use_column_width=True)
+		st.image(image, caption="Input image", use_container_width=True)
 	with meta_col:
 		file_size_kb = getattr(file, "size", len(file.getvalue())) / 1024
 		stats_df = pd.DataFrame(
@@ -264,7 +269,7 @@ def main() -> None:
 
 	with tab_recon:
 		st.subheader("Estimated Depth Map")
-		st.image(depth, clamp=True, use_column_width=True)
+		st.image(depth, clamp=True, use_container_width=True)
 		st.subheader("Interactive Point Cloud")
 		st.plotly_chart(fig, use_container_width=True)
 		st.download_button(
@@ -322,7 +327,7 @@ def main() -> None:
 				preview_cols = st.columns(3)
 				for idx, res in enumerate(filter_results):
 					with preview_cols[idx % 3]:
-						st.image(res["Preview"], caption=res["Filter"], use_column_width=True)
+						st.image(res["Preview"], caption=res["Filter"], use_container_width=True)
 
 
 if __name__ == "__main__":
