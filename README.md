@@ -6,6 +6,10 @@ An interactive Streamlit app that turns a **single 2D photograph into a 3D point
 
 > 🎓 Built as an academic project exploring the intersection of classical DIP pipelines and modern deep learning-based depth estimation.
 
+🚀 Live Demo
+
+🔗 Try it here (https://nancy-poonia-dip-project.streamlit.app/)
+
 ---
 
 ## ✨ Features
