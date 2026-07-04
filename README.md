@@ -135,8 +135,3 @@ This project was built as an exploration of classical digital image processing c
 **Nancy Poonia**
 🔗 [GitHub](https://github.com/nancypoonia)
 
----
-
-## 📄 License
-
-*(Add a license — e.g. MIT — if you'd like others to freely use/modify this project.)*
